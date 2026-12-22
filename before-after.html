@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>刷新前と刷新後の比較 | ほしの木工務店(架空)</title>
+<meta name="description" content="古い会社サイトを刷新すると何が変わるか。自作の「古いサイト風」ページと、刷新後のサイトを並べて比較します。">
+<meta name="theme-color" content="#1f4d3a">
+<link rel="canonical" href="https://afdpfrss.github.io/corporate-site-template/before-after.html">
+<link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ほしの木工務店(架空)">
+<meta property="og:title" content="刷新前と刷新後の比較 | ほしの木工務店(架空)">
+<meta property="og:description" content="古い会社サイトを刷新すると何が変わるか。自作の「古いサイト風」ページと、刷新後のサイトを並べて比較します。">
+<meta property="og:url" content="https://afdpfrss.github.io/corporate-site-template/before-after.html">
+<meta property="og:image" content="https://afdpfrss.github.io/corporate-site-template/images/ogp.png">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="css/style.css">
+<script src="js/main.js" defer></script>
+
+</head>
+<body>
+<a class="skip" href="#main">本文へ移動</a>
+<div class="demo-bar">これはポートフォリオ用の架空の会社サイトです。会社名・住所・事例はすべて架空です。 <a href="before-after.html">刷新前後を比較する</a></div>
+<header class="site-header"><div class="wrap">
+<a class="logo" href="index.html"><img src="images/logo.svg" alt="" width="36" height="36">ほしの木工務店</a>
+<button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">メニュー</button>
+<nav class="nav" id="site-nav" aria-label="メインメニュー"><ul>
+<li><a href="index.html">ホーム</a></li>
+<li><a href="business.html">事業紹介</a></li>
+<li><a href="works.html">施工事例</a></li>
+<li><a href="company.html">会社概要</a></li>
+<li><a href="before-after.html" aria-current="page">刷新前後の比較</a></li>
+<li><a href="contact.html" class="cta">お問い合わせ</a></li>
+</ul></nav></div></header>
+<main id="main">
+<div class="page-title"><div class="wrap"><h1>刷新前と刷新後の比較</h1><p>古い会社サイトの典型的な問題と、どう直したか。</p></div></div><nav class="breadcrumb wrap" aria-label="パンくずリスト"><ol><li><a href="index.html">ホーム</a></li><li aria-current="page">刷新前と刷新後の比較</li></ol></nav>
+<section><div class="wrap"><h2>スマホ幅(390px)で見比べる</h2><p class="lead">左は、よくある古いサイトを模して自作したページ(実在のサイトではありません)。右が刷新後です。</p>
+<div class="compare"><figure><figcaption>刷新前(古いサイト風)</figcaption><div class="phone"><iframe src="legacy/index.html" title="刷新前の古いサイト風ページ" loading="lazy"></iframe></div></figure>
+<figure><figcaption>刷新後</figcaption><div class="phone"><iframe src="index.html" title="刷新後のトップページ" loading="lazy"></iframe></div></figure></div>
+<p><a href="legacy/index.html">刷新前のページを単体で開く</a></p></div></section>
+<section class="alt"><div class="wrap"><h2>何を直したか</h2><div class="table-scroll"><table class="cmp"><thead><tr><th scope="col">観点</th><th scope="col">刷新前(よくある状態)</th><th scope="col">刷新後(このサイト)</th></tr></thead><tbody>
+<tr><th scope="row">スマホ表示</th><td>幅 960px 固定。拡大しないと読めず、横スクロールが出る</td><td>画面幅に合わせて組み替わる。メニューもスマホ用に切り替え</td></tr>
+<tr><th scope="row">表示の速さ</th><td>大きな画像を一度に読み込む</td><td>軽い SVG、画像サイズの指定、画面外の画像は遅延読み込み。外部フォント・ライブラリなし</td></tr>
+<tr><th scope="row">更新しやすさ</th><td>表(table)でレイアウト。文字色や大きさが HTML に散在</td><td>色や余白は CSS の変数に集約。1 ページ 1 ファイルで構造が単純</td></tr>
+<tr><th scope="row">見出し・読み上げ</th><td>文字を大きくしただけで、見出しになっていない。画像に alt がない</td><td>h1〜h3 の階層を守り、画像には alt。キーボードだけでも操作可能</td></tr>
+<tr><th scope="row">検索・共有</th><td>title が全ページ同じ。OGP なし</td><td>ページごとの title / description、OGP、構造化データ(JSON-LD)、サイトマップ</td></tr>
+<tr><th scope="row">問い合わせ</th><td>メールアドレスの文字だけが載っている</td><td>入力チェック付きのフォーム(デモ。実運用では送信処理をつなぎます)</td></tr>
+</tbody></table></div></div></section><section class="cta-band"><div class="wrap"><h2>まずはお気軽にご相談ください</h2><p>現地調査・お見積りは無料です(架空の会社のため、実際には受け付けていません)。</p><a class="btn" href="contact.html">お問い合わせフォームへ</a></div></section>
+</main>
+<footer class="site-footer"><div class="wrap">
+<ul><li><a href="index.html">ホーム</a></li><li><a href="business.html">事業紹介</a></li><li><a href="works.html">施工事例</a></li><li><a href="company.html">会社概要</a></li><li><a href="before-after.html">刷新前後の比較</a></li><li><a href="contact.html">お問い合わせ</a></li></ul>
+<p>ほしの木工務店(架空)<br>〇〇県△△市□□ 1-2-3(架空の住所) / 電話 000-0000-0000(架空)</p>
+<small>&copy; 2026 Suno12 — ポートフォリオ作品。MIT ライセンス。サンプルの会社・事例はすべて架空です。</small>
+</div></footer>
+</body>
+</html>

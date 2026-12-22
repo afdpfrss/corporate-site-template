@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://afdpfrss.github.io/corporate-site-template/sitemap.xml

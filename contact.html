@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>お問い合わせ | ほしの木工務店(架空)</title>
+<meta name="description" content="お問い合わせフォーム(デモ)。入力チェックの動作を確認できます。送信はされません。">
+<meta name="theme-color" content="#1f4d3a">
+<link rel="canonical" href="https://afdpfrss.github.io/corporate-site-template/contact.html">
+<link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ほしの木工務店(架空)">
+<meta property="og:title" content="お問い合わせ | ほしの木工務店(架空)">
+<meta property="og:description" content="お問い合わせフォーム(デモ)。入力チェックの動作を確認できます。送信はされません。">
+<meta property="og:url" content="https://afdpfrss.github.io/corporate-site-template/contact.html">
+<meta property="og:image" content="https://afdpfrss.github.io/corporate-site-template/images/ogp.png">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="css/style.css">
+<script src="js/main.js" defer></script>
+
+</head>
+<body>
+<a class="skip" href="#main">本文へ移動</a>
+<div class="demo-bar">これはポートフォリオ用の架空の会社サイトです。会社名・住所・事例はすべて架空です。 <a href="before-after.html">刷新前後を比較する</a></div>
+<header class="site-header"><div class="wrap">
+<a class="logo" href="index.html"><img src="images/logo.svg" alt="" width="36" height="36">ほしの木工務店</a>
+<button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">メニュー</button>
+<nav class="nav" id="site-nav" aria-label="メインメニュー"><ul>
+<li><a href="index.html">ホーム</a></li>
+<li><a href="business.html">事業紹介</a></li>
+<li><a href="works.html">施工事例</a></li>
+<li><a href="company.html">会社概要</a></li>
+<li><a href="before-after.html">刷新前後の比較</a></li>
+<li><a href="contact.html" aria-current="page" class="cta">お問い合わせ</a></li>
+</ul></nav></div></header>
+<main id="main">
+<div class="page-title"><div class="wrap"><h1>お問い合わせ</h1><p>ご相談・お見積りのご依頼はこちら。</p></div></div><nav class="breadcrumb wrap" aria-label="パンくずリスト"><ol><li><a href="index.html">ホーム</a></li><li aria-current="page">お問い合わせ</li></ol></nav>
+<section><div class="wrap">
+<div class="notice"><strong>デモ用のフォームです。</strong>入力内容はどこにも送信・保存されません。実際の案件では、メール送信サービスやサーバー側の処理をつなぎます。</div>
+<div id="form-result" class="notice ok" role="status" tabindex="-1" hidden><strong>デモのため、送信は行っていません。</strong>入力チェックを通過した状態です。</div>
+<form class="form" id="contact-form" action="#" method="post">
+<div class="field"><label for="name">お名前<span class="req">必須</span></label><input type="text" id="name" name="name" autocomplete="name" aria-describedby="name-error" required><p class="err" id="name-error"></p></div>
+<div class="field"><label for="email">メールアドレス<span class="req">必須</span></label><input type="email" id="email" name="email" autocomplete="email" aria-describedby="email-error" required><p class="err" id="email-error"></p></div>
+<div class="field"><label for="tel">電話番号</label><input type="tel" id="tel" name="tel" autocomplete="tel"></div>
+<fieldset><legend>ご相談の種類</legend><label class="radio"><input type="radio" name="kind" value="new" checked>新築</label><label class="radio"><input type="radio" name="kind" value="reform">リフォーム</label><label class="radio"><input type="radio" name="kind" value="repair">修繕・耐震</label><label class="radio"><input type="radio" name="kind" value="other">その他</label></fieldset>
+<div class="field"><label for="message">ご相談内容<span class="req">必須</span></label><textarea id="message" name="message" rows="6" aria-describedby="message-error" required></textarea><p class="err" id="message-error"></p></div>
+<div class="field"><label class="radio" for="agree"><input type="checkbox" id="agree" name="agree" aria-describedby="agree-error">内容を確認しました(デモ)</label><p class="err" id="agree-error"></p></div>
+<button class="btn" type="submit">入力内容を確認する</button>
+</form></div></section>
+</main>
+<footer class="site-footer"><div class="wrap">
+<ul><li><a href="index.html">ホーム</a></li><li><a href="business.html">事業紹介</a></li><li><a href="works.html">施工事例</a></li><li><a href="company.html">会社概要</a></li><li><a href="before-after.html">刷新前後の比較</a></li><li><a href="contact.html">お問い合わせ</a></li></ul>
+<p>ほしの木工務店(架空)<br>〇〇県△△市□□ 1-2-3(架空の住所) / 電話 000-0000-0000(架空)</p>
+<small>&copy; 2026 Suno12 — ポートフォリオ作品。MIT ライセンス。サンプルの会社・事例はすべて架空です。</small>
+</div></footer>
+</body>
+</html>

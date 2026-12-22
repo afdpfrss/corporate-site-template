@@ -1,0 +1,13 @@
+{
+  "name": "corporate-site-template",
+  "version": "1.0.0",
+  "private": true,
+  "description": "中小企業向けコーポレートサイトのひな形(架空の工務店サイト)",
+  "license": "MIT",
+  "author": "Suno12",
+  "scripts": {
+    "start": "node tools/serve.cjs",
+    "test": "node --test tests/site.test.js",
+    "screenshots": "node tools/screenshot.cjs"
+  }
+}
