@@ -92,9 +92,46 @@ test('OGP 画像と favicon が存在する', () => {
   for (const f of ['images/ogp.png', 'images/favicon.svg']) assert.ok(fs.existsSync(path.join(root, f)), f);
 });
 
-test('画像・CSS・JS が軽い(合計 150KB 未満、外部ライブラリなし)', () => {
-  let total = 0;
-  for (const d of ['css', 'js', 'images']) for (const f of fs.readdirSync(path.join(root, d))) total += fs.statSync(path.join(root, d, f)).size;
-  assert.ok(total < 150 * 1024, `${total} bytes`);
+test('CSS・JS が軽く、写真は 1 枚 250KB 以下の WebP、外部ライブラリなし', () => {
+  const size = (p) => fs.statSync(path.join(root, p)).size;
+  const code = fs.readdirSync(path.join(root, 'css')).concat(fs.readdirSync(path.join(root, 'js')));
+  assert.ok(size('css/style.css') + size('js/main.js') < 60 * 1024, `${code} が大きすぎます`);
+  const photos = fs.readdirSync(path.join(root, 'images/photos'));
+  assert.ok(photos.length >= 20, `写真が少ない: ${photos.length}`);
+  for (const f of photos) {
+    assert.ok(f.endsWith('.webp'), `${f} は WebP ではありません`);
+    assert.ok(size(`images/photos/${f}`) <= 250 * 1024, `${f} が 250KB を超えています`);
+  }
   for (const f of htmlFiles) assert.ok(!/<script[^>]+src="https?:/.test(read(f)), `${f} に外部スクリプト`);
+});
+
+test('写真まわり: srcset の参照先が存在し、CREDITS.md に使った写真がすべて載っている', () => {
+  const credits = read('CREDITS.md');
+  const used = new Set();
+  for (const f of htmlFiles) {
+    for (const m of read(f).matchAll(/images\/photos\/([a-z0-9]+)-(?:640|800|1200|1600)\.webp/g)) {
+      assert.ok(fs.existsSync(path.join(root, m[0])), `${f}: ${m[0]} がありません`);
+      used.add(m[1]);
+    }
+  }
+  assert.ok(used.size >= 10, `使った写真: ${used.size}`);
+  for (const n of used) assert.ok(credits.includes(`| ${n}-*`), `CREDITS.md に ${n} がありません`);
+  assert.match(credits, /Pexels License/);
+});
+
+test('ファーストビューの写真は遅延読み込みしない・それ以外の写真は遅延読み込みする', () => {
+  const idx = read('index.html');
+  const hero = idx.match(/<img[^>]*hero-1600[^>]*>/)[0];
+  assert.ok(!/loading="lazy"/.test(hero) && /fetchpriority="high"/.test(hero));
+  for (const f of ['works.html', 'business.html']) {
+    const imgs = [...read(f).matchAll(/<img[^>]*images\/photos\/[^>]*>/g)].map((m) => m[0]).filter((x) => !/alt=""/.test(x));
+    assert.ok(imgs.length > 0 && imgs.every((x) => /loading="lazy"/.test(x)), f);
+  }
+});
+
+test('動き: reduced-motion に対応し、施工事例の写真は拡大リンクになっている', () => {
+  assert.match(read('css/style.css'), /prefers-reduced-motion: reduce/);
+  assert.match(read('js/main.js'), /prefers-reduced-motion: reduce/);
+  const works = read('works.html');
+  assert.strictEqual([...works.matchAll(/<a class="zoom" href="images\/photos\/[a-z0-9]+-1200\.webp"/g)].length, 6);
 });

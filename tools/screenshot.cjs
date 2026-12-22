@@ -19,7 +19,9 @@ const pages = [['index', ''], ['business', 'business.html'], ['works', 'works.ht
     for (const [n, p] of pages) {
       await page.goto(BASE + p, { waitUntil: 'networkidle' });
       await page.evaluate(() => document.querySelectorAll('img[loading=lazy]').forEach((i) => { i.loading = 'eager'; }));
-      await page.waitForTimeout(300);
+      await page.evaluate(() => { document.querySelectorAll('[data-reveal]').forEach((e) => e.classList.add('in')); document.querySelectorAll('.story-step').forEach((e) => e.classList.add('on')); });
+      await page.evaluate(async () => { for (let y = 0; y < document.body.scrollHeight; y += 500) { window.scrollTo(0, y); await new Promise((r) => setTimeout(r, 120)); } window.scrollTo(0, 0); await Promise.all([...document.images].map((i) => i.decode().catch(() => {}))); });
+      await page.waitForTimeout(600);
       await page.screenshot({ path: path.join(out, `${n}-${name}.png`), fullPage: n !== 'before-after' });
       console.log(`${n}-${name}.png`);
     }
