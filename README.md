@@ -64,14 +64,15 @@ tools/             配信サーバー、スクリーンショット生成
 
 ## テスト
 - `npm test`(43 項目・すべて通過): 各ページの meta / OGP、h1 が 1 つで見出しを飛ばさないこと、画像の alt と width/height、フォームのラベル、リンク切れ(内部リンク・画像・CSS・JS・アンカー)、JSON-LD の構文、sitemap の URL、CSS+JS の軽さ(60KB 未満)・写真は WebP で 1 枚 250KB 以下・外部スクリプトなし、写真の参照先と CREDITS.md の対応、ファーストビューだけ遅延読み込みしないこと、reduced-motion 対応、施工事例の拡大リンク
-- Lighthouse 12(`npx lighthouse`、デスクトップ設定の既定、ローカル配信、2026-12-22 計測)
+- Lighthouse 12(`npx lighthouse`、デスクトップ設定の既定、**公開 URL(GitHub Pages)で 2026-12-22 に計測**)
 
 | ページ | Performance | Accessibility | Best Practices | SEO |
 |---|---|---|---|---|
 | トップ | 100 | 100 | 100 | 100 |
+| 施工事例 | 100 | 100 | 100 | 100 |
 | お問い合わせ | 100 | 100 | 100 | 100 |
 
-(LCP 0.8〜0.9 秒、CLS 0。ローカル配信での値で、公開後の値とは異なります)
+(LCP 1.1〜1.9 秒、CLS 0。トップを 3 回計った中で 1 回だけ CLS 0.12(Performance 96)が出ましたが、再計測の 2 回は 0 でした。原因の要素は特定できていません。v1 の SVG 版より LCP は約 0.5 秒遅くなっています。写真の分です)
 - Playwright でスマホ幅(390px)と PC 幅(1280px)のスクリーンショットを撮り、目視で確認(`docs/images/`)
 
 ## 制作について
